@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef Kourai · Data Science &amp; Applied Mathematics</title>
+<meta name="description" content="Portfolio of Youssef Kourai, engineering student at École Centrale de Lyon: quantitative finance, forecasting and machine learning projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededea);--mute:light-dark(#55554f,#a9a9a3);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#111111,#ededea);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+nav b{font-weight:600}
+nav div{display:flex;flex-wrap:wrap;gap:6px 20px}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:8px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{max-width:60ch;color:var(--mute);margin:18px 0}
+.hero .lead{color:var(--ink);font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);text-decoration:none;font-weight:600}
+.cta a.on{background:var(--y);color:#111;border-color:var(--y)}
+.cta a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.fig{background:var(--plane);padding:clamp(12px,2vw,24px)}
+.fig svg{display:block;width:100%;height:auto}
+.fig small{display:block;color:var(--mute);margin-top:8px;font-size:13px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="band">
+ <div class="wrap">
+  <nav aria-label="Main">
+   <b>Youssef Kourai</b>
+   <div><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  </nav>
+  <div class="hero" style="margin-top:28px">
+   <div>
+    <h1>Data science and applied mathematics, tested honestly</h1>
+    <p class="lead">Engineering student at École Centrale de Lyon, currently on a gap year in the Digital Lab programme. I work on forecasting, market microstructure and statistical validation.</p>
+    <p>Each project below states its question, data, method, validation and limits. Where a signal did not survive costs or out-of-sample tests, I say so. Looking for a 6-month internship in quantitative research or data science from March 2027; long-term goal: a PhD in probability and statistics.</p>
+    <div class="cta"><a class="on" href="#projects">See the projects</a><a href="https://github.com/YOUSSEF-prg">GitHub</a><a href="https://www.linkedin.com/in/youssef-kourai-780814332">LinkedIn</a></div>
+   </div>
+   <figure class="fig" style="margin:0">
+    <svg id="hero" viewBox="0 0 640 400" role="img" aria-label="Drawing of a limit order book next to a forecast with a 90 percent band">
+     <g font-family="Hanken Grotesk, sans-serif" font-size="13" fill="currentColor">
+      <text x="20" y="28" font-weight="600">Limit order book</text>
+      <text x="330" y="28" font-weight="600">Forecast with 90% band</text>
+     </g>
+     <g id="lob"></g>
+     <g id="fan"></g>
+    </svg>
+    <small>Illustration: book depth on both sides of the mid price, and a point forecast with its quantile band against realised values.</small>
+   </figure>
+  </div>
+ </div>
+</header>
+
+<style>
+#projects{background:var(--plane)}
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.head h2{font-size:clamp(32px,4vw,44px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--bg);padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:22px;line-height:1.15}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+.status{font-weight:600;color:var(--ink)}
+.card dl{margin:0;display:grid;gap:6px}
+.card dt{font-weight:600;font-size:14px}
+.card dd{margin:0 0 4px;font-size:15px}
+.nums{display:flex;flex-wrap:wrap;gap:10px 22px;padding:10px 0;border-top:1px solid var(--plane);border-bottom:1px solid var(--plane)}
+.nums div{display:flex;flex-direction:column;align-items:flex-start}
+.nums strong{font-size:24px;font-weight:600;line-height:1.1}
+.nums span{font-size:13px;color:var(--mute)}
+.stack{font-size:14px;color:var(--mute)}
+.card .go{margin-top:auto;font-weight:600;font-size:15px}
+.card.key .nums strong{background:linear-gradient(transparent 60%,var(--y) 60%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card.key .nums strong{color:var(--ink);background:none;border-bottom:3px solid var(--y)}}
+:root[data-theme=dark] .card.key .nums strong{background:none;border-bottom:3px solid var(--y)}
+</style>
+<section class="band" id="projects" aria-labelledby="ph">
+ <div class="wrap">
+  <div class="head">
+   <h2 id="ph">Projects</h2>
+   <div class="filters" role="group" aria-label="Filter projects">
+    <button id="f-all" aria-pressed="true" data-f="all">All</button>
+    <button id="f-quant" aria-pressed="false" data-f="quant">Quantitative finance</button>
+    <button id="f-fc" aria-pressed="false" data-f="fc">Forecasting</button>
+    <button id="f-ml" aria-pressed="false" data-f="ml">ML and AI products</button>
+   </div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.two h2{font-size:clamp(32px,4vw,44px);margin-bottom:20px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1.5px solid var(--line)}
+.row b{font-weight:600}
+.row p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.when{color:var(--mute);font-size:14px}
+.skills{display:grid;gap:14px}
+.skills div{padding:14px 0;border-top:1.5px solid var(--line)}
+.skills b{display:block;font-weight:600;margin-bottom:4px}
+@media(max-width:820px){.two{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+<section class="band" id="experience">
+ <div class="wrap two">
+  <div>
+   <h2>Experience and education</h2>
+   <div class="row"><span class="when">Nov.–Dec. 2026</span><div><b>Hospices Civils de Lyon</b> · Data Scientist, industry-partnered project<p>Weekly drug demand forecasting, team of 5. Code and data are confidential.</p></div></div>
+   <div class="row"><span class="when">May–Aug. 2026</span><div><b>OCP Group</b> · Data Science / AI Intern, Morocco<p>Deployed an AI tool for HR teams: document classification and constrained assignment.</p></div></div>
+   <div class="row"><span class="when">Jul.–Aug. 2025</span><div><b>OCP Group</b> · Data &amp; Software Intern, Laâyoune<p>Mining production management system and SQL Server reporting module.</p></div></div>
+   <div class="row"><span class="when">2026 – present</span><div><b>École Centrale de Lyon</b> · Diplôme d'Ingénieur (Master's equivalent), Digital Lab programme<p>Deep learning, data classification, data visualisation, network analysis.</p></div></div>
+   <div class="row"><span class="when">2024 – 2026</span><div><b>École Centrale Casablanca</b> · General engineering<p>Probability, statistics, linear models, stochastic optimisation, operations research.</p></div></div>
+   <div class="row"><span class="when">2022 – 2024</span><div><b>CPGE, MP track</b> · Intensive mathematics and physics</div></div>
+  </div>
+  <div id="skills">
+   <h2>Skills</h2>
+   <div class="skills">
+    <div><b>Probability and statistics</b>Estimation, hypothesis testing, calibration, multiple-testing correction, bootstrap, Monte Carlo, censored data (Kaplan–Meier), quantile regression.</div>
+    <div><b>Time series and markets</b>HAR, GARCH, ARIMA, temporal hierarchies, walk-forward validation, FX microstructure, markouts, limit order books, options basics.</div>
+    <div><b>Machine learning</b>Gradient boosting (LightGBM, XGBoost), neural networks and Transformers in PyTorch, pre-trained forecasting models (Chronos-2), anomaly detection, NLP, reinforcement learning, LLM integration and RAG.</div>
+    <div><b>Engineering</b>Python (NumPy, pandas, SciPy, scikit-learn), SQL, Git, pytest, CI, Docker, FastAPI, Django, Linux.</div>
+    <div><b>Languages</b>English (C1), French (C1), Arabic (native).</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#contact{background:var(--ink);color:var(--bg)}
+#contact h2{font-size:clamp(32px,4vw,44px)}
+#contact p{max-width:62ch}
+#contact .cta a{border-color:var(--bg)}
+#contact .mail{font-size:clamp(18px,2.4vw,24px);font-weight:600;overflow-wrap:anywhere}
+footer{font-size:13px;color:var(--mute)}
+</style>
+<section class="band" id="contact">
+ <div class="wrap">
+  <h2>Contact</h2>
+  <p>Available for a 6-month internship from March 2027, in France, elsewhere in Europe or in Asia. I am happy to walk through any project, its code and its limitations.</p>
+  <p class="mail">youssef.kourai@etu.ec-lyon.fr</p>
+  <div class="cta"><a class="on" href="mailto:youssef.kourai@etu.ec-lyon.fr">Email me</a><a href="https://www.linkedin.com/in/youssef-kourai-780814332">LinkedIn</a><a href="https://github.com/YOUSSEF-prg">GitHub</a></div>
+ </div>
+</section>
+<footer class="band"><div class="wrap">© 2026 Youssef Kourai · Updated December 2026</div></footer>
+
+<script>
+{
+const P=[
+ {t:"When is it worth quoting? Adverse selection, uncertainty and market making",f:["quant"],s:"In progress, since Dec. 2026",k:1,
+  q:"Does uncertainty about adverse selection improve quoting decisions, beyond its point forecast alone?",
+  d:"Module 1 of 4 done: order-level reconstruction of the NASDAQ book from LOBSTER messages with exact queue positions, a row-by-row audit against the published book and a price–time priority check. Validated on synthetic order flow written by an independent, deliberately naive book; corrupted messages are detected.",
+  r:"No empirical result yet. Next: audit on real data, markouts, a queue-aware fill simulator, then fixed spread vs point-forecast vs quantile-forecast Avellaneda–Stoikov quoting.",
+  n:[["1 / 4","modules done"]],st:"Python, pytest, GitHub Actions, LOBSTER data",g:"",c:"Repository not public yet: code available on request"},
+ {t:"eFX Signals: volatility and direction forecasting on FX tick data",f:["quant","fc"],s:"Completed",k:1,
+  q:"Can short-horizon FX volatility and direction be predicted from microstructure features, and does any edge survive the spread?",
+  d:"About 12 million real quotes on EURUSD, GBPUSD, USDJPY and EURGBP over 6 weeks: quality checks, timestamp alignment, 1-minute bars and 43 features built only from information available at prediction time. Purged walk-forward validation.",
+  r:"LightGBM beats HAR-RV on 5-minute volatility (QLIKE 0.291 vs 0.341, Diebold–Mariano p < 10⁻⁶), ahead of GARCH(1,1) and EWMA. Direction signals reach AUC ≈ 0.51 and lose money once spreads are paid: reported as no tradable edge.",
+  n:[["0.291","QLIKE vs 0.341"],["12M","quotes"],["0.51","direction AUC"]],st:"Python, pandas, LightGBM, HAR-RV, GARCH, SHAP, Streamlit",g:"https://github.com/YOUSSEF-prg/efx-signals"},
+ {t:"IFRS 9 Challenger Toolkit: testing probability forecasts",f:["quant"],s:"Completed",k:1,
+  q:"Can standard calibration tests be trusted when defaults are correlated?",
+  d:"Library of calibration and discrimination tests for default-probability models (binomial, Jeffreys, Vasicek-adjusted, DeLong AUC), Kaplan–Meier lifetime PD on censored data, and a Monte Carlo study of test size and power under a one-factor Vasicek model.",
+  r:"With correlated defaults, standard tests raise up to 90% false alarms in a downturn, while the Vasicek-adjusted test keeps the right size. Modular library with 24 unit tests.",
+  n:[["90%","false alarms, standard tests"],["24","unit tests"]],st:"Python, SciPy, Monte Carlo, pytest",g:"https://github.com/YOUSSEF-prg/IFRS-9-Challenger-Toolkit"},
+ {t:"QRT Data Challenge (ENS): direction of allocation returns",f:["quant","fc"],s:"Ongoing",k:0,
+  q:"Can the sign of next-day allocation returns be predicted better than QRT's benchmark?",
+  d:"Purged block cross-validation, a held-out lockbox period and date-bootstrap confidence intervals. Diagnosed an optimistic validation: a fifth of training dates hold about 66 allocations vs 266 in test, with a stronger signal (53.8% vs 51.3%), so evaluation now targets test-like dates.",
+  r:"Public score 0.5094 vs 0.5079 for the benchmark. A newer equal-weight ensemble was not submitted: its gain on held-out dates had a 95% interval of −0.54 to +0.47 point, below leaderboard noise of about ±0.7 point.",
+  n:[["0.5094","public score"],["0.5079","benchmark"]],st:"Python, PyTorch, linear and ensemble models",g:""},
+ {t:"Drug demand forecasting for a hospital pharmacy",f:["fc"],s:"Completed · Hospices Civils de Lyon",k:1,
+  q:"How much of each drug will each care unit need next week, and how much should be ordered?",
+  d:"Three years of records cleaned and screened: 2,538 series reduced to 138 regular ones (40% of the pilot unit's activity). About 20 models compared, from ARIMA and THieF to LightGBM, DeepAR, Temporal Fusion Transformer and Chronos-2. Retained: an ensemble of 3 LightGBM models, plus a 0.9-quantile model for the recommended quantity.",
+  r:"Blind 2026 test (43 weeks, 122 drugs): WAPE 28.3% vs 31.3% for the naive baseline, better on 80% of drugs; Diebold–Mariano p < 0.001 over 95 weeks after Holm correction. The recommended quantity covered demand in 91% of weeks for a 90% target.",
+  n:[["28.3%","WAPE vs 31.3%"],["91%","coverage, 90% target"],["80%","of drugs improved"]],st:"Python, LightGBM, PostgreSQL, FastAPI, React, Docker",g:"",c:"Code and data confidential"},
+ {t:"Credit risk: calibrated probability of default",f:["fc","ml"],s:"Completed",k:0,
+  q:"Which clients will default next month, with probabilities a risk team can rely on?",
+  d:"Reproducible pipeline on 30,000 credit-card clients: 34 model configurations compared, probability calibration and a frozen test set with bootstrap confidence intervals; SHAP explanations, a Streamlit dashboard for non-technical users and a local RAG assistant.",
+  r:"ROC-AUC 0.783 with a bootstrap confidence interval; calibration error (ECE) reduced from 0.20 to 0.02.",
+  n:[["0.783","ROC-AUC"],["0.02","ECE, from 0.20"]],st:"Python, scikit-learn, XGBoost, SHAP, Streamlit, RAG",g:"https://github.com/YOUSSEF-prg/Credit-risk-analytics"},
+ {t:"Visual defect detection for luxury products",f:["ml"],s:"In progress",k:0,
+  q:"Can scratches, cracks and surface anomalies be detected and localised from photographs, with few defective examples?",
+  d:"Anomaly detection trained on defect-free images: PaDiM baseline, then PatchCore, heatmaps and bounding boxes, and a Siamese network to compare a product with a reference. Benchmarked first on MVTec AD.",
+  r:"Project structure, CI and the PaDiM baseline are in place; no benchmark result yet. Planned: an API, a demo and model tracking.",
+  n:[],st:"PyTorch, torchvision, OpenCV, PaDiM, PatchCore, FastAPI, MLflow, Docker",g:"https://github.com/YOUSSEF-prg/luxury-visual-inspection"},
+ {t:"AI assistant for HR teams",f:["ml"],s:"Deployed · OCP Group, 2026",k:0,
+  q:"Can CV screening and staffing be partly automated while keeping people in control?",
+  d:"Document parsing with OCR for scanned files, skill extraction and classification across 13 target roles with confidence scores (TF-IDF, logistic regression), then optimal assignment under capacity constraints (Hungarian algorithm).",
+  r:"Moved from a Streamlit prototype to a deployed Django application with history in a database, improved through user feedback.",
+  n:[["13","target roles"],["100%","scanned CVs read by OCR"]],st:"Python, scikit-learn, Tesseract, Django",g:"https://github.com/YOUSSEF-prg/CVs_classification"},
+ {t:"Smart energy management for a wind and solar desalination system",f:["ml"],s:"Completed · School innovation award",k:0,
+  q:"How should a hybrid wind, solar and grid system be steered to cover demand with less CO₂?",
+  d:"Team project: a Q-learning agent controls the energy mix in real time on a simulated and prototyped system.",
+  r:"100% of demand covered and 41% less CO₂ than a rule-based strategy. Winner of the school's innovation prize.",
+  n:[["100%","demand covered"],["−41%","CO₂ vs rules"]],st:"Reinforcement learning, Flask, Raspberry Pi",g:"https://github.com/YOUSSEF-prg/Smart_energies"},
+ {t:"AgriSense: crop yield prediction with an LLM assistant",f:["ml","fc"],s:"Completed",k:0,
+  q:"Can farmers get a yield forecast and a plain-language explanation of it?",
+  d:"XGBoost models per crop (wheat, maize, barley) with per-prediction feature contributions and automatic detection of heat, drought and cold stress, plus a conversational advisor powered by Claude that receives the prediction's context in its system prompt.",
+  r:"Multi-turn assistant grounded in each prediction's inputs and drivers.",
+  n:[["3","crops modelled"]],st:"Python, XGBoost, Claude API, Streamlit",g:"https://github.com/YOUSSEF-prg/AgriSense-Agricultural-Yield-Prediction-Decision-Support"},
+ {t:"Bioinformatics database query pipeline",f:["ml"],s:"Completed",k:0,
+  q:"Can one query on a biological target return a single, validated dossier from several public databases?",
+  d:"Modular pipeline aggregating 5 REST APIs (UniProt, RCSB PDB, NCBI, ChEMBL, PubChem), with retries and caching, Pydantic schema validation and JSON/CSV export.",
+  r:"One consolidated record per target; 18 unit tests.",
+  n:[["5","sources"],["18","unit tests"]],st:"Python, REST APIs, Pydantic, pytest",g:"https://github.com/YOUSSEF-prg/Bioinformatics-Database-Querying-with-Python"},
+ {t:"In-flight passenger matching and chat app",f:["ml"],s:"Completed · Royal Air Maroc, partnered project",k:0,
+  q:"Can passengers on the same flight find and talk to people they share interests with?",
+  d:"Academic project in partnership with Royal Air Maroc (Oct. 2025 – Jan. 2026): matching between passengers and an in-flight chat.",
+  r:"Mobile application built as an academic project agreed with the airline.",
+  n:[],st:"Mobile app development",g:""}
+];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grid=document.getElementById('grid');
+const draw=f=>{grid.innerHTML=P.filter(p=>f==='all'||p.f.includes(f)).map(p=>`<article class="card${p.k?' key':''}">
+ <div class="meta"><span class="status">${esc(p.s)}</span></div>
+ <h3>${esc(p.t)}</h3>
+ ${p.n.length?`<div class="nums">${p.n.map(([a,b])=>`<div><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join('')}</div>`:''}
+ <dl><dt>Question</dt><dd>${esc(p.q)}</dd><dt>What I did</dt><dd>${esc(p.d)}</dd><dt>Result and limits</dt><dd>${esc(p.r)}</dd></dl>
+ <div class="stack">${esc(p.st)}</div>
+ ${p.g?`<a class="go" href="${esc(p.g)}">Code on GitHub</a>`:p.c?`<span class="stack">${esc(p.c)}</span>`:''}
+</article>`).join('')};
+draw('all');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));draw(b.dataset.f)}));
+
+/* hero drawing */
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const lob=document.getElementById('lob');
+const bids=[34,52,41,66,48,72,58],asks=[30,46,60,38,70,55,64];
+const mid=165,y0=60,h=36;
+bids.forEach((v,i)=>{lob.appendChild(el('rect',{x:mid-6-v*1.6,y:y0+i*h*0.9,width:v*1.6,height:h*0.7,fill:'currentColor',opacity:i?0.85:1}))});
+asks.forEach((v,i)=>{lob.appendChild(el('rect',{x:mid+6,y:y0+i*h*0.9,width:v*1.6,height:h*0.7,fill:'none',stroke:'currentColor','stroke-width':1.5}))});
+lob.appendChild(el('rect',{x:mid+6,y:y0,width:asks[0]*1.6,height:h*0.7,fill:'#ffe600'}));
+lob.appendChild(el('line',{x1:mid,y1:y0-10,x2:mid,y2:y0+7*h*0.9,stroke:'currentColor','stroke-dasharray':'3 4'}));
+[['bids',mid-150],['asks',mid+70]].forEach(([t,x])=>{const e=el('text',{x,y:y0+7*h*0.9+18,'font-size':13,fill:'currentColor','font-family':'Hanken Grotesk, sans-serif'});e.textContent=t;lob.appendChild(e)});
+const tm=el('text',{x:mid+10,y:y0-14,'font-size':12,fill:'currentColor','font-family':'Hanken Grotesk, sans-serif'});tm.textContent='best ask, front of queue';lob.appendChild(tm);
+const fan=document.getElementById('fan');
+const X0=340,X1=620,Y=v=>340-v*2.6,N=24;
+const f=[],lo=[],hi=[],obs=[];
+for(let i=0;i<N;i++){const b=50+18*Math.sin(i/3.2)+i*0.9;f.push(b);lo.push(b-12-i*0.35);hi.push(b+12+i*0.35);obs.push(b+((i*37)%23-11)*0.8)}
+const xs=i=>X0+(X1-X0)*i/(N-1);
+const band=hi.map((v,i)=>`${xs(i)},${Y(v)}`).concat(lo.map((v,i)=>`${xs(N-1-i)},${Y(lo[N-1-i])}`)).join(' ');
+fan.appendChild(el('polygon',{points:band,fill:'currentColor',opacity:0.18}));
+fan.appendChild(el('polyline',{points:f.map((v,i)=>`${xs(i)},${Y(v)}`).join(' '),fill:'none',stroke:'currentColor','stroke-width':2.5}));
+obs.forEach((v,i)=>fan.appendChild(el('circle',{cx:xs(i),cy:Y(v),r:3.2,fill:i===17?'#ffe600':'var(--bg)',stroke:'currentColor','stroke-width':1.5})));
+fan.appendChild(el('line',{x1:X0,y1:340,x2:X1,y2:340,stroke:'currentColor'}));
+const lbl=(t,x,y)=>{const e=el('text',{x,y,'font-size':12,fill:'currentColor','font-family':'Hanken Grotesk, sans-serif'});e.textContent=t;fan.appendChild(e)};
+lbl('weeks ahead',X1-74,360);lbl('point forecast',X0,Y(hi[2])-12);lbl('realised',xs(17)+8,Y(obs[17])-8);
+}
+</script>
+</body>
+</html>
